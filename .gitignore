@@ -1,0 +1,10 @@
+tools/cap.html
+tools/out*/
+tools/cover/*.png
+*.mp4
+*.wav
+*.flac
+*.mp3
+node_modules/
+.DS_Store
+._*

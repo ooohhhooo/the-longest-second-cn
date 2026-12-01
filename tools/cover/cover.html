@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600&family=Noto+Sans+SC:wght@300;400&display=swap">
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+.c{position:relative;overflow:hidden;background:#000}
+.bg{position:absolute;background-repeat:no-repeat}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+.shade{position:absolute;inset:0}
+.t{position:absolute;color:#EFECE6;font-family:"Noto Serif SC",serif;font-weight:200;white-space:nowrap}
+.s{position:absolute;color:rgba(200,194,184,.82);font-family:"Noto Sans SC",sans-serif;font-weight:300;white-space:nowrap}
+.t em{font-style:normal;color:#F3C88E}
+.v{writing-mode:vertical-rl;text-orientation:upright}
+.rule{position:absolute;height:1px;background:rgba(243,200,142,.75)}
+.seal{position:absolute;border:1.5px solid rgba(214,72,58,.9);color:rgba(226,92,76,.95);font-family:"Noto Serif SC",serif;font-weight:500;display:flex;align-items:center;justify-content:center}
+</style></head><body><div class="c" id="c"></div>
+<script>
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const c = document.getElementById('c'); c.style.width = P.w + 'px'; c.style.height = P.h + 'px';
+const bg = document.createElement('div'); bg.className = 'bg'; Object.assign(bg.style, P.bg); c.appendChild(bg);
+if (P.shade) { const s = document.createElement('div'); s.className = 'shade'; s.style.background = P.shade; c.appendChild(s); }
+const v = document.createElement('div'); v.className = 'vig'; c.appendChild(v);
+for (const it of P.items) { const e = document.createElement('div'); e.className = it.k; e.innerHTML = it.html; Object.assign(e.style, it.style); c.appendChild(e); }
+document.fonts.ready.then(() => { document.title = 'ready'; });
+</script></body></html>
